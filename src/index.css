@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SIEM Cybersecurity Dark Theme */
+    --background: 220 27% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 23% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 23% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Cyber blue primary colors */
+    --primary: 199 89% 48%;
+    --primary-foreground: 220 27% 8%;
+    --primary-glow: 199 89% 65%;
+
+    --secondary: 220 20% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 220 27% 8%;
+
+    /* Threat colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 27% 8%;
+    --success: 142 71% 45%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 16%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.5rem;
+
+    /* Gradients for SIEM interface */
+    --gradient-cyber: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-threat: linear-gradient(135deg, hsl(var(--destructive)), hsl(38 92% 50%));
+    --gradient-safe: linear-gradient(135deg, hsl(var(--success)), hsl(142 71% 60%));
+    --gradient-bg: linear-gradient(135deg, hsl(var(--background)), hsl(220 25% 10%));
+
+    /* Shadows with neon glow effects */
+    --shadow-cyber: 0 0 20px hsl(var(--primary) / 0.3);
+    --shadow-threat: 0 0 20px hsl(var(--destructive) / 0.3);
+    --shadow-card: 0 4px 6px -1px hsl(220 27% 4% / 0.4);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar colors for dark theme */
+    --sidebar-background: 220 23% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 220 27% 8%;
+    --sidebar-accent: 220 20% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 20% 16%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  /* Remove .dark since we're using dark theme as default */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for cyber theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary-glow));
+  }
+
+  /* Cyber glow animations */
+  .cyber-glow {
+    box-shadow: var(--shadow-cyber);
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from {
+      box-shadow: var(--shadow-cyber);
+    }
+    to {
+      box-shadow: 0 0 30px hsl(var(--primary) / 0.5);
+    }
+  }
+
+  .threat-glow {
+    box-shadow: var(--shadow-threat);
+    animation: threat-pulse 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes threat-pulse {
+    from {
+      box-shadow: var(--shadow-threat);
+    }
+    to {
+      box-shadow: 0 0 25px hsl(var(--destructive) / 0.6);
+    }
+  }
+}
